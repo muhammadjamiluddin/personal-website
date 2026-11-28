@@ -1241,101 +1241,236 @@ footer {
     font-weight: 700;
 }
 
+
+/* ==========================================
+   PREMIUM MODERN WELCOME / LOADING SCREEN
+========================================== */
+
 #loader {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100vh;
+    height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #eef5ff, #dcecff, #ffffff);
+    overflow: hidden;
+    padding: 20px;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(59,130,246,.20), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(20,184,166,.16), transparent 35%),
+        linear-gradient(135deg, #eaf3ff, #f8fbff, #e8f5ff);
     z-index: 999999;
-    transition: .8s ease;
+    transition: opacity .8s ease, visibility .8s ease;
 }
+
+/* Decorative glowing circles */
+
+#loader::before,
+#loader::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+#loader::before {
+    width: 260px;
+    height: 260px;
+    top: -100px;
+    right: -80px;
+    background: rgba(59,130,246,.12);
+}
+
+#loader::after {
+    width: 220px;
+    height: 220px;
+    bottom: -90px;
+    left: -70px;
+    background: rgba(20,184,166,.12);
+}
+
+/* Hide animation */
 
 #loader.hide {
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 }
 
+/* Main glass card */
+
 .loader-content {
+    position: relative;
+    z-index: 2;
     width: 100%;
-    max-width: 420px;
+    max-width: 430px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 20px;
+    padding: 38px 25px;
     margin: auto;
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 30px;
+    background: rgba(255,255,255,.48);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+        0 20px 60px rgba(30,80,150,.10),
+        inset 0 1px 0 rgba(255,255,255,.8);
 }
+
+/* Profile photo */
 
 .loader-photo {
-    width: 150px;
-    height: 150px;
+    width: 132px;
+    height: 132px;
     border-radius: 50%;
     object-fit: cover;
-    border: 5px solid #1d6df2;
-    box-shadow: 0 15px 35px rgba(0,0,0,.15);
+    border: 4px solid #ffffff;
+    outline: 3px solid #2878f0;
+    box-shadow: 0 12px 35px rgba(37,99,235,.22);
     display: block;
     margin: 0 auto 25px;
-    animation: loaderImage 2s ease-in-out infinite alternate;
+    animation: loaderImage 3s ease-in-out infinite alternate;
 }
+
+/* Welcome heading */
 
 .loader-title {
-    font-size: 56px;
-    font-weight: 800;
-    color: #1565ff;
-    margin: 0 0 10px;
+    font-size: clamp(38px, 10vw, 50px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    background: linear-gradient(90deg, #155eef, #06a6c8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 14px;
 }
+
+/* Name */
 
 .loader-name {
-    font-size: 32px;
-    font-weight: 700;
-    color: #222;
+    max-width: 100%;
+    font-size: clamp(23px, 6vw, 28px);
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -.5px;
+    color: #172554;
     margin-bottom: 10px;
 }
+
+/* Portfolio description */
 
 .loader-text {
-    font-size: 18px;
-    color: #666;
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
     margin-bottom: 10px;
+    letter-spacing: .3px;
 }
 
+/* Tagline */
+
 .loader-tagline {
-    font-size: 16px;
-    color: var(--primary);
-    font-weight: 600;
-    margin-bottom: 30px;
+    font-size: 13px;
+    color: #0f8b83;
+    font-weight: 700;
+    letter-spacing: .4px;
+    margin-bottom: 28px;
 }
+
+/* Progress background */
 
 .loader-progress {
     width: 100%;
-    max-width: 320px;
-    height: 8px;
-    background: #dbeafe;
+    max-width: 290px;
+    height: 7px;
+    background: rgba(37,99,235,.10);
     border-radius: 50px;
     overflow: hidden;
     margin: 0 auto;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.06);
 }
+
+/* Animated progress bar */
 
 .loader-progress-bar {
     width: 0;
     height: 100%;
     border-radius: 50px;
-    background: linear-gradient(90deg, #2563eb, #06b6d4);
-    animation: loadingBar 2s linear forwards;
+    background: linear-gradient(90deg, #2563eb, #06b6d4, #14b8a6);
+    box-shadow: 0 0 12px rgba(37,99,235,.35);
+    animation: loadingBar 2.5s ease-in-out forwards;
 }
+
+/* Progress animation */
 
 @keyframes loadingBar {
-    from { width: 0%; }
-    to { width: 100%; }
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
 }
 
+/* Profile animation */
+
 @keyframes loaderImage {
-    from { transform: scale(1); }
-    to { transform: scale(1.08); }
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.045);
+    }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 480px) {
+    #loader {
+        padding: 16px;
+    }
+
+    .loader-content {
+        max-width: 360px;
+        padding: 32px 18px;
+        border-radius: 26px;
+    }
+
+    .loader-photo {
+        width: 118px;
+        height: 118px;
+        margin-bottom: 24px;
+    }
+
+    .loader-tagline {
+        font-size: 12px;
+        margin-bottom: 25px;
+    }
+
+    .loader-progress {
+        max-width: 260px;
+    }
+}
+
+/* Reduce motion for accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-photo,
+    .loader-progress-bar {
+        animation: none;
+    }
+
+    .loader-progress-bar {
+        width: 100%;
+    }
 }
 
 .floating-buttons {
