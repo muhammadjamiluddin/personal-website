@@ -16,16 +16,10 @@
 <!-- ===== TOP BAR (shared) ===== -->
 <header class="top">
   <div class="top-row">
-    <button class="icon-btn only-m" id="openDrawer" aria-label="Menu">☰</button>
-    <a href="#home" class="brand only-d"><img src="images/profile.jpg" alt=""><span>Jamil Uddin</span></a>
+    <button class="icon-btn" id="openDrawer" aria-label="Menu">☰</button>
     <div class="clock"><b id="clockTime">--:--:--</b><small id="clockDate">…</small></div>
     <button class="icon-btn" id="openMore" aria-label="More">⋮<span class="dot" id="playDot"></span></button>
   </div>
-  <nav class="dnav only-d">
-    <a href="#home" data-i="home">Home</a><a href="#about" data-i="about">About</a><a href="#skills" data-i="skills">Skills</a>
-    <a href="#gallery" data-i="gallery">Gallery</a><a href="#certificates" data-i="cert">Certificates</a>
-    <a href="#experience" data-i="exp">Experience</a><a href="#contact" data-i="contact">Contact</a>
-  </nav>
 </header>
 
 <!-- ===== MOBILE: bottom nav + drawer ===== -->
@@ -34,24 +28,25 @@
   <a href="#certificates">🎓<span data-i="cert">Certs</span></a><a href="#experience">💼<span data-i="exp">Work</span></a>
   <a href="#contact">📞<span data-i="contact">Contact</span></a>
 </nav>
-<aside class="drawer only-m" id="drawer">
-  <button class="close" data-close>✕</button>
-  <h3>Muhammad Jamil Uddin <span class="tick">✔</span></h3>
-  <p class="sub">Hafiz • IIUC • IAU</p>
-  <a href="#home" data-close>🏠 Home</a><a href="#about" data-close>👤 About</a><a href="#skills" data-close>🛠 Skills</a>
-  <a href="#gallery" data-close>🖼 Gallery</a><a href="#certificates" data-close>🎓 Certificates</a>
-  <a href="#experience" data-close>💼 Experience</a><a href="#contact" data-close>📞 Contact</a>
-</aside>
-
-<!-- ===== THREE-DOT PANEL (dropdown on desktop, bottom sheet on mobile) ===== -->
-<div class="panel" id="morePanel">
-  <button class="panel-item" id="openDocs">🔒 Jamil's Documents</button>
-  <button class="panel-item" id="openAudio">🎵 Audio (গজল)</button>
-  <details><summary>🕌 Islamic Library</summary>
-    <p class="grp">📖 Holy Qur'an</p>
+<aside class="drawer" id="drawer" aria-label="Main navigation">
+  <button class="close" data-close aria-label="Close menu">✕</button>
+  <div class="drawer-brand"><div class="drawer-mark">م</div><div><h3>Muhammad Jamil Uddin <span class="tick">✔</span></h3><p class="sub">Hafiz • IIUC • IAU</p></div></div>
+  <p class="drawer-label">MAIN MENU</p>
+  <a href="#home" data-close>🏠 <span data-i="home">Home</span></a>
+  <a href="#about" data-close>👤 <span data-i="about">About</span></a>
+  <a href="#skills" data-close>🛠 <span data-i="skills">Skills</span></a>
+  <a href="#gallery" data-close>🖼 <span data-i="gallery">Gallery</span></a>
+  <a href="#certificates" data-close>🎓 <span data-i="cert">Certificates</span></a>
+  <a href="#experience" data-close>💼 <span data-i="exp">Experience</span></a>
+  <a href="#contact" data-close>📞 <span data-i="contact">Contact</span></a>
+  <p class="drawer-label">PERSONAL & ISLAMIC LIBRARY</p>
+  <button class="drawer-action" id="openDocs">🔒 Jamil's Documents <span>›</span></button>
+  <button class="drawer-action" id="openAudio">🎵 Audio (গজল) <span>›</span></button>
+  <details class="drawer-group"><summary>📖 Holy Qur'an <span class="chev">⌄</span></summary>
     <a href="viewer.html?file=pdf/quran-hafezi.pdf">📗 হাফেজী কুরআন মাজীদ</a>
     <a href="viewer.html?file=pdf/quran-with-meaning.pdf">📘 অর্থসহ কুরআন মাজীদ</a>
-    <p class="grp">📚 Hadith</p>
+  </details>
+  <details class="drawer-group"><summary>📚 Hadith <span class="chev">⌄</span></summary>
     <a href="viewer.html?file=pdf/mishkat-vol1.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০১</a>
     <a href="viewer.html?file=pdf/mishkat-vol2.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০২</a>
     <a href="viewer.html?file=pdf/mishkat-vol3.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৩</a>
@@ -60,31 +55,35 @@
     <a href="viewer.html?file=pdf/mishkat-vol6.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৬</a>
     <a href="viewer.html?file=pdf/mishkat-vol7.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৭</a>
   </details>
-  <details><summary>🔗 Important Links</summary>
-    <a href="https://www.iiuc.ac.bd" target="_blank">🎓 IIUC Official</a>
-    <a href="https://help.islamibankbd.com/helpDeskCheckMaskDigit.do" target="_blank">🏦 Islami Bank Help</a>
-    <a href="https://my.aibl.com.bd/index.php" target="_blank">🏦 AIBL Help Portal</a>
-    <a href="https://pcc.police.gov.bd/ords/r/pcc/pcc/home" target="_blank">🚔 Police Clearance</a>
-    <a href="https://gd.police.gov.bd/Auth/PublicUser" target="_blank">📋 GD Application</a>
-    <a href="https://picresize.com/en/results" target="_blank">🖼 Pic Resize</a>
-    <a href="https://eboardresults.com/v2/home" target="_blank">📚 SSC/HSC Result</a>
-    <a href="https://estipend.pmeat.gov.bd/#/" target="_blank">🎓 Fazil Scholarship</a>
-    <a href="http://result.iau.edu.bd/#/" target="_blank">🎓 Fazil/Kamil Result</a>
-    <a href="http://result.iau.edu.bd/academic_result/#/" target="_blank">🎓 All Fazil/Kamil Result</a>
-    <a href="https://services.nidw.gov.bd/nid-pub/" target="_blank">🆔 NID Application</a>
-    <a href="https://bdris.gov.bd/" target="_blank">👶 Birth Certificate</a>
-    <a href="https://www.epassport.gov.bd/landing" target="_blank">🛂 Passport Application</a>
+  <details class="drawer-group"><summary>🔗 Important Links <span class="chev">⌄</span></summary>
+    <a href="https://www.iiuc.ac.bd" target="_blank" rel="noopener">🎓 IIUC Official</a>
+    <a href="https://help.islamibankbd.com/helpDeskCheckMaskDigit.do" target="_blank" rel="noopener">🏦 Islami Bank Help</a>
+    <a href="https://my.aibl.com.bd/index.php" target="_blank" rel="noopener">🏦 AIBL Help Portal</a>
+    <a href="https://pcc.police.gov.bd/ords/r/pcc/pcc/home" target="_blank" rel="noopener">🚔 Police Clearance</a>
+    <a href="https://gd.police.gov.bd/Auth/PublicUser" target="_blank" rel="noopener">📋 GD Application</a>
+    <a href="https://picresize.com/en/results" target="_blank" rel="noopener">🖼 Pic Resize</a>
+    <a href="https://eboardresults.com/v2/home" target="_blank" rel="noopener">📚 SSC/HSC Result</a>
+    <a href="https://estipend.pmeat.gov.bd/#/" target="_blank" rel="noopener">🎓 Fazil Scholarship</a>
+    <a href="http://result.iau.edu.bd/#/" target="_blank" rel="noopener">🎓 Fazil/Kamil Result</a>
+    <a href="http://result.iau.edu.bd/academic_result/#/" target="_blank" rel="noopener">🎓 All Fazil/Kamil Result</a>
+    <a href="https://services.nidw.gov.bd/nid-pub/" target="_blank" rel="noopener">🆔 NID Application</a>
+    <a href="https://bdris.gov.bd/" target="_blank" rel="noopener">👶 Birth Certificate</a>
+    <a href="https://www.epassport.gov.bd/landing" target="_blank" rel="noopener">🛂 Passport Application</a>
   </details>
-  <details><summary>📥 Jamil's CV</summary>
-    <a href="images/cv.jpg" target="_blank">👁 View CV</a><a href="pdf/cv.pdf" download>⬇ Download CV</a>
+  <details class="drawer-group"><summary>📥 Jamil's CV <span class="chev">⌄</span></summary>
+    <a href="images/cv.jpg" target="_blank" rel="noopener">👁 View CV</a><a href="pdf/cv.pdf" download>⬇ Download CV</a>
   </details>
-  <details><summary>🌗 Theme</summary>
+  <details class="drawer-group"><summary>🌗 Theme <span class="chev">⌄</span></summary>
     <button data-theme="light">☀️ Light</button><button data-theme="dark">🌙 Dark</button><button data-theme="system">💻 System</button>
   </details>
-  <details><summary>🌐 Language</summary>
+  <details class="drawer-group"><summary>🌐 Language <span class="chev">⌄</span></summary>
     <button data-lang="en">🇬🇧 English</button><button data-lang="bn">🇧🇩 বাংলা</button><button data-lang="ar">🇸🇦 العربية</button>
+    <div class="translate-wrap"><span>Google Translate</span><div id="google_translate_element"></div></div>
   </details>
-</div>
+</aside>
+
+<!-- Compact utility panel: kept for quick audio access -->
+<div class="panel" id="morePanel"><button class="panel-item" id="openAudioQuick">🎵 Open Audio (গজল)</button></div>
 <div class="overlay" id="overlay"></div>
 
 <!-- ===== MODALS ===== -->
@@ -215,5 +214,7 @@
 </footer>
 
 <div id="progress"></div><button id="toTop" aria-label="Top">↑</button>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,bn,ar",autoDisplay:false},"google_translate_element");}</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 <script src="script.js"></script>
 </body></html>
