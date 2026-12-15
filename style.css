@@ -33,11 +33,11 @@ body.dark .title h2{color:var(--gold2)}
 .dnav a:hover,.dnav a.act{background:var(--gold);color:var(--deep)}
 @media(max-width:900px){.top-row{padding:6px 12px;min-height:58px}.clock b{font-size:19px}.clock small{font-size:11px}.icon-btn{width:40px;height:40px;font-size:20px}}
 
-/* mobile bottom nav */
+/* Persistent app bar — shown on both mobile and desktop */
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:var(--deep);border-top:2px solid var(--gold);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .bnav a{display:flex;flex-direction:column;align-items:center;font-size:18px;color:#cfe4dc;line-height:1.2;flex:1}
 .bnav a span{font-size:10px;margin-top:2px}.bnav a.act{color:var(--gold2)}
-body{padding-bottom:0}@media(max-width:900px){body{padding-bottom:70px}#toTop{bottom:84px!important}}
+body{padding-bottom:82px}#toTop{bottom:96px!important}
 
 /* drawer */
 .drawer{display:flex;position:fixed;top:0;left:0;bottom:0;width:min(300px,82%);z-index:90;background:linear-gradient(180deg,var(--deep),#073a30);color:#fff;flex-direction:column;padding:60px 20px 20px;gap:6px;transform:translateX(-105%);transition:transform .35s;overflow-y:auto}
@@ -176,4 +176,17 @@ footer{background:linear-gradient(145deg,#03171a,#06342c);color:#c8ded6;text-ali
 .panel{display:none!important}
 @media(min-width:901px){.drawer{width:390px}.top-row{min-height:78px}.clock b{font-size:28px}.hero{padding-top:calc(var(--top) + 50px)}}
 @media(max-width:900px){.drawer{width:min(390px,90vw);padding-top:70px}.top-row{min-height:60px}.clock b{font-size:18px}.clock small{font-size:10px}.drawer-label{font-size:9px}}
-@media(min-width:901px){.bnav{display:none!important}body{padding-bottom:0}}
+@media(min-width:901px){.bnav{display:flex!important;max-width:100%;padding:9px 12%;gap:18px;box-shadow:0 -8px 28px rgba(0,0,0,.22)}.bnav a{font-size:21px}.bnav a span{font-size:12px}.drawer{bottom:0}}
+@media(max-width:900px){.bnav{display:flex!important}body{padding-bottom:78px}#toTop{bottom:90px!important}}
+
+/* Drawer hierarchy and nested Islamic Library accordions */
+.drawer-group{flex:0 0 auto}
+.drawer-subgroup{margin:0 8px 7px;padding:0 0 4px;border:1px solid rgba(232,207,142,.18);border-radius:11px;background:rgba(0,0,0,.13);overflow:hidden}
+.drawer-subgroup summary{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;color:#f5e7c4;font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+.drawer-subgroup summary::-webkit-details-marker{display:none}
+.drawer-subgroup>a{display:block;margin:4px 7px;padding:9px 10px;border-radius:8px;background:rgba(255,255,255,.06);color:#d8e9e2;font-size:12px}
+.drawer-subgroup>a:hover{background:var(--gold);color:var(--deep)}
+.drawer-single{display:flex;align-items:center;padding:12px 13px;border:1px solid rgba(232,207,142,.16);border-radius:13px;background:linear-gradient(110deg,rgba(255,255,255,.075),rgba(255,255,255,.025));color:#edf7f2;font-size:14px}
+.drawer-single:hover{border-color:rgba(232,207,142,.6);background:linear-gradient(110deg,rgba(201,162,75,.2),rgba(255,255,255,.06))}
+.drawer-group>button{display:block;width:calc(100% - 16px);margin:4px 8px;padding:10px 12px;border:0;border-radius:10px;background:rgba(0,0,0,.16);color:#d8e9e2;text-align:left;font:13px 'Poppins','Hind Siliguri',sans-serif;cursor:pointer}
+.drawer-group>button:hover{background:var(--gold);color:var(--deep)}
