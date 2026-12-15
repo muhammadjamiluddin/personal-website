@@ -99,7 +99,7 @@ const secs=[...$$("main section")];
 addEventListener("scroll",()=>{const s=scrollY,h=document.documentElement.scrollHeight-innerHeight;
   $("#progress").style.width=(s/h*100)+"%";$("#toTop").style.display=s>400?"block":"none";
   let id="home";secs.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.4)id=x.id});
-  $$(".dnav a,.bnav a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+id))},{passive:true});
+  $$(".bnav a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+id))},{passive:true});
 $("#toTop").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 
 /* ---- contact form ---- */
