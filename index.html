@@ -22,39 +22,42 @@
   </div>
 </header>
 
-<!-- ===== MOBILE: bottom nav + drawer ===== -->
-<nav class="bnav only-m">
-  <a href="#home">🏠<span data-i="home">Home</span></a><a href="#about">👤<span data-i="about">About</span></a>
-  <a href="#certificates">🎓<span data-i="cert">Certs</span></a><a href="#experience">💼<span data-i="exp">Work</span></a>
+<!-- ===== APP BAR + MAIN DRAWER (shared on mobile and desktop) ===== -->
+<nav class="bnav appbar" aria-label="Portfolio apps">
+  <a href="#home">🏠<span data-i="home">Home</span></a>
+  <a href="#about">👤<span data-i="about">Profile</span></a>
+  <a href="#certificates">🎓<span data-i="cert">Certificate</span></a>
+  <a href="#experience">💼<span data-i="exp">Experience</span></a>
   <a href="#contact">📞<span data-i="contact">Contact</span></a>
 </nav>
 <aside class="drawer" id="drawer" aria-label="Main navigation">
   <button class="close" data-close aria-label="Close menu">✕</button>
   <div class="drawer-brand"><div class="drawer-mark">م</div><div><h3>Muhammad Jamil Uddin <span class="tick">✔</span></h3><p class="sub">Hafiz • IIUC • IAU</p></div></div>
-  <p class="drawer-label">MAIN MENU</p>
-  <a href="#home" data-close>🏠 <span data-i="home">Home</span></a>
-  <a href="#about" data-close>👤 <span data-i="about">About</span></a>
-  <a href="#skills" data-close>🛠 <span data-i="skills">Skills</span></a>
-  <a href="#gallery" data-close>🖼 <span data-i="gallery">Gallery</span></a>
-  <a href="#certificates" data-close>🎓 <span data-i="cert">Certificates</span></a>
-  <a href="#experience" data-close>💼 <span data-i="exp">Experience</span></a>
-  <a href="#contact" data-close>📞 <span data-i="contact">Contact</span></a>
-  <p class="drawer-label">PERSONAL & ISLAMIC LIBRARY</p>
-  <button class="drawer-action" id="openDocs">🔒 Jamil's Documents <span>›</span></button>
-  <button class="drawer-action" id="openAudio">🎵 Audio (গজল) <span>›</span></button>
-  <details class="drawer-group"><summary>📖 Holy Qur'an <span class="chev">⌄</span></summary>
-    <a href="viewer.html?file=pdf/quran-hafezi.pdf">📗 হাফেজী কুরআন মাজীদ</a>
-    <a href="viewer.html?file=pdf/quran-with-meaning.pdf">📘 অর্থসহ কুরআন মাজীদ</a>
+
+  <details class="drawer-group"><summary>🤝 Follow Me <span class="chev">⌄</span></summary>
+    <a href="https://www.facebook.com/share/1Hx4ihgAEK/" target="_blank" rel="noopener">📘 Facebook</a>
+    <a href="https://www.instagram.com/muhammadjamil252839?igsh=OXRzYXhscWF1djRv" target="_blank" rel="noopener">📷 Instagram</a>
+    <a href="https://x.com/Muhamma55679441" target="_blank" rel="noopener">𝕏 X / Twitter</a>
+    <a href="https://t.me/Jamil191868" target="_blank" rel="noopener">✈️ Telegram</a>
+    <a href="https://github.com/muhammadjamil252839-svg" target="_blank" rel="noopener">💻 GitHub</a>
   </details>
-  <details class="drawer-group"><summary>📚 Hadith <span class="chev">⌄</span></summary>
-    <a href="viewer.html?file=pdf/mishkat-vol1.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০১</a>
-    <a href="viewer.html?file=pdf/mishkat-vol2.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০২</a>
-    <a href="viewer.html?file=pdf/mishkat-vol3.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৩</a>
-    <a href="viewer.html?file=pdf/mishkat-vol4.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৪</a>
-    <a href="viewer.html?file=pdf/mishkat-vol5.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৫</a>
-    <a href="viewer.html?file=pdf/mishkat-vol6.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৬</a>
-    <a href="viewer.html?file=pdf/mishkat-vol7.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৭</a>
+
+  <details class="drawer-group"><summary>📚 Islamic Library <span class="chev">⌄</span></summary>
+    <details class="drawer-subgroup"><summary>📖 Qur'an <span class="chev">⌄</span></summary>
+      <a href="viewer.html?file=pdf/quran-hafezi.pdf">📗 হাফেজী কুরআন মাজীদ</a>
+      <a href="viewer.html?file=pdf/quran-with-meaning.pdf">📘 অর্থসহ কুরআন মাজীদ</a>
+    </details>
+    <details class="drawer-subgroup"><summary>📜 Hadith <span class="chev">⌄</span></summary>
+      <a href="viewer.html?file=pdf/mishkat-vol1.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০১</a>
+      <a href="viewer.html?file=pdf/mishkat-vol2.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০২</a>
+      <a href="viewer.html?file=pdf/mishkat-vol3.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৩</a>
+      <a href="viewer.html?file=pdf/mishkat-vol4.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৪</a>
+      <a href="viewer.html?file=pdf/mishkat-vol5.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৫</a>
+      <a href="viewer.html?file=pdf/mishkat-vol6.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৬</a>
+      <a href="viewer.html?file=pdf/mishkat-vol7.pdf">📕 মেশকাতুল মাসাবিহ খণ্ড ০৭</a>
+    </details>
   </details>
+
   <details class="drawer-group"><summary>🔗 Important Links <span class="chev">⌄</span></summary>
     <a href="https://www.iiuc.ac.bd" target="_blank" rel="noopener">🎓 IIUC Official</a>
     <a href="https://help.islamibankbd.com/helpDeskCheckMaskDigit.do" target="_blank" rel="noopener">🏦 Islami Bank Help</a>
@@ -70,9 +73,11 @@
     <a href="https://bdris.gov.bd/" target="_blank" rel="noopener">👶 Birth Certificate</a>
     <a href="https://www.epassport.gov.bd/landing" target="_blank" rel="noopener">🛂 Passport Application</a>
   </details>
-  <details class="drawer-group"><summary>📥 Jamil's CV <span class="chev">⌄</span></summary>
-    <a href="images/cv.jpg" target="_blank" rel="noopener">👁 View CV</a><a href="pdf/cv.pdf" download>⬇ Download CV</a>
-  </details>
+
+  <a class="drawer-single" href="images/cv.jpg" target="_blank" rel="noopener">📥 Jamil's CV Download</a>
+  <button class="drawer-action" id="openDocs">🔒 Jamil's Documents <span>›</span></button>
+  <button class="drawer-action" id="openAudio">🎵 Audio (গজল ও কুরআন তেলাওয়াত) <span>›</span></button>
+
   <details class="drawer-group"><summary>🌗 Theme <span class="chev">⌄</span></summary>
     <button data-theme="light">☀️ Light</button><button data-theme="dark">🌙 Dark</button><button data-theme="system">💻 System</button>
   </details>
