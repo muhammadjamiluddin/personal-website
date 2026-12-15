@@ -16,24 +16,30 @@ const AUDIOS=[ // Audio-1, Audio-2 ...
 
 /* ---- panels ---- */
 const overlay=$("#overlay"),drawer=$("#drawer"),more=$("#morePanel");
-function closeAll(){drawer.classList.remove("open");more.classList.remove("open");overlay.classList.remove("on");$$(".modal").forEach(m=>m.classList.remove("open"))}
+function lockDocs(){sessionStorage.removeItem("docsOK");$("#docLock").hidden=false;$("#docList").hidden=true;$("#docPass").value="";$("#docErr").textContent=""}
+function closeAll(){drawer.classList.remove("open");more.classList.remove("open");overlay.classList.remove("on");$$(".modal").forEach(m=>{if(m.id==="docsModal")lockDocs();m.classList.remove("open")})}
 function openPanel(el,withOverlay=true){closeAll();el.classList.add("open");if(withOverlay)overlay.classList.add("on")}
 $("#openDrawer").onclick=()=>openPanel(drawer);
-$("#openMore").onclick=e=>{e.stopPropagation();more.classList.contains("open")?closeAll():openPanel(more)};
+$("#openMore").onclick=e=>{e.stopPropagation();$("#openAudio").click()};
 overlay.onclick=closeAll;
 $$("[data-close]").forEach(b=>b.addEventListener("click",closeAll));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
 document.addEventListener("click",e=>{if(!more.contains(e.target)&&!e.target.closest("#openMore")&&matchMedia("(min-width:901px)").matches)more.classList.remove("open")});
-more.querySelectorAll("a[href^='http'],a[href^='viewer'],a[download]").forEach(a=>a.addEventListener("click",()=>setTimeout(closeAll,50)));
+more.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setTimeout(closeAll,50)));
+// Any library PDF opened from the drawer closes the menu cleanly.
+drawer.querySelectorAll("a[href^='viewer']").forEach(a=>a.addEventListener("click",()=>{closeAll()}));
+// Keep the three-dot button as a quick shortcut, while all files live in the left drawer.
+$("#openAudioQuick").onclick=()=>{$("#openAudio").click()};
 
 /* ---- documents (password) ---- */
 async function sha(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return null}}
 function showDocs(){$("#docLock").hidden=true;$("#docList").hidden=false;
   $("#docItems").innerHTML=DOCS.map(d=>'<a href="viewer.html?file='+d.file+'">📄 '+d.title+'</a>').join("")}
 $("#openDocs").onclick=()=>{closeAll();$("#docsModal").classList.add("open");overlay.classList.remove("on");
-  if(sessionStorage.getItem("docsOK")==="1")showDocs();else{$("#docLock").hidden=false;$("#docList").hidden=true;$("#docPass").value="";$("#docErr").textContent="";setTimeout(()=>$("#docPass").focus(),100)}};
+  lockDocs();setTimeout(()=>$("#docPass").focus(),100)};
 async function tryPass(){const h=await sha($("#docPass").value.trim());
   if(h&&h===DOC_HASH){sessionStorage.setItem("docsOK","1");showDocs()}else{$("#docErr").textContent=h?"ভুল পাসওয়ার্ড। আবার চেষ্টা করুন।":"নিরাপদ (https) সংযোগে খুলুন।";$("#docPass").select()}}
+$("#docItems").addEventListener("click",e=>{if(e.target.closest("a")){sessionStorage.removeItem("docsOK");}});
 $("#docEnter").onclick=tryPass;$("#docPass").addEventListener("keydown",e=>{if(e.key==="Enter")tryPass()});
 
 /* ---- audio ---- */
@@ -53,7 +59,7 @@ setTheme(localStorage.getItem("theme")||"light");
 const I18={en:{home:"Home",about:"About",skills:"Skills",gallery:"Gallery",cert:"Certificates",exp:"Experience",contact:"Contact"},
 bn:{home:"হোম",about:"পরিচিতি",skills:"দক্ষতা",gallery:"গ্যালারি",cert:"সনদ",exp:"অভিজ্ঞতা",contact:"যোগাযোগ"},
 ar:{home:"الرئيسية",about:"نبذة",skills:"المهارات",gallery:"المعرض",cert:"الشهادات",exp:"الخبرات",contact:"اتصل"}};
-function setLang(l){$$("[data-i]").forEach(e=>e.textContent=I18[l][e.dataset.i]);document.documentElement.dir=l==="ar"?"rtl":"ltr";localStorage.setItem("lang",l)}
+function setLang(l){$$('[data-i]').forEach(e=>{const key=e.dataset.i;if(I18[l][key])e.textContent=I18[l][key]});document.documentElement.dir=l==="ar"?"rtl":"ltr";document.documentElement.lang=l;localStorage.setItem("lang",l)}
 $$("[data-lang]").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);closeAll()});
 setLang(localStorage.getItem("lang")||"en");
 
