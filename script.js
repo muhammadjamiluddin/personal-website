@@ -8,10 +8,23 @@ const DOCS=[ // Jamil's Documents (password protected)
   {title:"Document-2",file:"pdf/docs/doc-2.pdf"},
   {title:"Document-3",file:"pdf/docs/doc-3.pdf"}
 ];
-const AUDIOS=[ // Audio-1, Audio-2 ...
-  {name:"Audio-1",src:"audio/audio-1.mp3"},{name:"Audio-2",src:"audio/audio-2.mp3"},
-  {name:"Audio-3",src:"audio/audio-3.mp3"},{name:"Audio-4",src:"audio/audio-4.mp3"},
-  {name:"Audio-5",src:"audio/audio-5.mp3"}
+
+/* ===== PREMIUM AUDIO LIBRARY ===== */
+
+const AUDIOS = [
+  {
+    name: "📖 কুরআন তেলাওয়াত",
+    src: "audio/quran.mp3"
+  },
+  {
+    name: "🎙️ ইসলামী গজল",
+    src: "audio/nasheed.mp3"
+  },
+  {
+    name: "🎧 বিশেষ কুরআন তেলাওয়াত",
+    src: "audio/tilawat.mp3"
+  }
+]
 ];
 
 /* ---- panels ---- */
