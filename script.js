@@ -11,6 +11,9 @@ const DOCS=[ // Jamil's Documents (password protected)
 
 /* ===== PREMIUM AUDIO LIBRARY ===== */
 
+
+/* ===== PREMIUM AUDIO LIBRARY ===== */
+
 const AUDIOS = [
   {
     name: "📖 কুরআন তেলাওয়াত",
@@ -24,7 +27,6 @@ const AUDIOS = [
     name: "🎧 বিশেষ কুরআন তেলাওয়াত",
     src: "audio/tilawat.mp3"
   }
-]
 ];
 
 /* ---- panels ---- */
